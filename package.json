@@ -1,0 +1,17 @@
+{
+  "name": "locallead-ai",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Free autonomous B2B lead generation and outreach for local businesses, powered by OpenStreetMap.",
+  "scripts": {
+    "dev:backend": "cd backend && npm run dev",
+    "dev:frontend": "cd frontend && npm run dev",
+    "build": "cd backend && npm run build && cd ../frontend && npm run build",
+    "start": "cd backend && npm start",
+    "n8n:start": "powershell -NoProfile -ExecutionPolicy Bypass -File automation/start-n8n.ps1",
+    "n8n:stop": "powershell -NoProfile -ExecutionPolicy Bypass -File automation/stop-n8n.ps1"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

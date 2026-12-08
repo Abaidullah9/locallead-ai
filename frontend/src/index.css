@@ -1,0 +1,87 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  @apply bg-ink font-sans text-[#e9ecf1] antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: #c9f45a;
+  color: #07080b;
+}
+
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #232934;
+  border-radius: 999px;
+  border: 2px solid #07080b;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #333b49;
+}
+
+@layer base {
+  :focus-visible {
+    outline: 2px solid #c9f45a;
+    outline-offset: 2px;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply tracking-[-0.02em];
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-2xl border border-line bg-panel;
+  }
+  .card-hover {
+    @apply transition-colors duration-200 hover:border-[#2c3441];
+  }
+  .label {
+    @apply text-[10px] font-bold uppercase tracking-[0.16em] text-fog;
+  }
+  .hairline {
+    @apply border-line;
+  }
+  .mono {
+    @apply font-mono tabular-nums;
+  }
+  .skeleton {
+    background: linear-gradient(90deg, #10131a 0%, #171c25 40%, #10131a 80%);
+    background-size: 400px 100%;
+    animation: shimmer 1.3s linear infinite;
+  }
+  .grid-bg {
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.028) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}

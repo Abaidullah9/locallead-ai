@@ -1,0 +1,107 @@
+{
+  "name": "LocalLead API Health Check",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "GET",
+        "path": "locallead-health",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "8f0c5b1e-6a7d-4a1c-9f63-1d5b6c7a8e90",
+      "name": "LocalLead Health Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "1d6f4a2b-3c8e-4d7f-8a90-2b3c4d5e6f70"
+    },
+    {
+      "parameters": {
+        "url": "http://locallead.host:5001/api/stats",
+        "options": {
+          "timeout": 15000
+        }
+      },
+      "id": "2a7e9c3f-5b1d-4e8a-9c20-3f4d5e6a7b81",
+      "name": "Read LocalLead Stats",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const response = $input.first().json;\nif (!response?.success || !response?.data) throw new Error('LocalLead API returned an invalid response.');\nconst data = response.data;\nif (typeof data.totalDiscovered !== 'number' || typeof data.pitchesReady !== 'number' || typeof data.contactedCount !== 'number') throw new Error('LocalLead response is missing counters.');\nreturn [{ json: {\n  ok: true,\n  checkedAt: new Date().toISOString(),\n  totalDiscovered: data.totalDiscovered,\n  pitchesReady: data.pitchesReady,\n  contactedCount: data.contactedCount,\n  averageScore: data.averageScore\n} }];"
+      },
+      "id": "3b8f0d4a-6c2e-4f9b-8d31-4a5b6c7d8e92",
+      "name": "Validate LocalLead Stats",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        480,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ $json }}",
+        "options": {}
+      },
+      "id": "4c9a1e5b-7d3f-4a0c-9e42-5b6c7d8e9fa3",
+      "name": "Return Health Result",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        720,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "LocalLead Health Webhook": {
+      "main": [
+        [
+          {
+            "node": "Read LocalLead Stats",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read LocalLead Stats": {
+      "main": [
+        [
+          {
+            "node": "Validate LocalLead Stats",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate LocalLead Stats": {
+      "main": [
+        [
+          {
+            "node": "Return Health Result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "staticData": null,
+  "pinData": {},
+  "tags": []
+}

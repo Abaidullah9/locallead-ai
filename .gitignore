@@ -1,0 +1,12 @@
+node_modules/
+dist/
+
+# Local secrets and runtime data
+backend/.env
+backend/data/
+
+# Logs and OS junk
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
